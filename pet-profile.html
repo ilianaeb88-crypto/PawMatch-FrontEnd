@@ -25,7 +25,6 @@
         <aside class="pet-profile-sidebar">
           <div class="pet-profile-image-wrap">
             <img id="pet-image" class="pet-profile-image" alt="" />
-            <span class="profile-match-score" id="pet-match" hidden></span>
           </div>
           <a class="compatibility-button" id="compatibility-link" href="compatibility.html" hidden>See Your Compatibility</a>
           <div class="shelter-summary">
@@ -54,8 +53,7 @@
     </div>
 
     <script type="module">
-      import { getCompatibility } from "./src/compatibility.js";
-      import { isQuestionnaireComplete } from "./src/questionnaire-state.js";
+      import { hasCompletedRanking, isQuestionnaireComplete } from "./src/questionnaire-state.js";
       import imageCopy2 from "./src/assets/image copy 2.png";
       import imageCopy3 from "./src/assets/image copy 3.png";
       import imageCopy4 from "./src/assets/image copy 4.png";
@@ -92,15 +90,11 @@
         document.querySelector("#profile-return").href = returnPages[profileSource];
       }
       const compatibilityLink = document.querySelector("#compatibility-link");
-      const matchBadge = document.querySelector("#pet-match");
-      if (isQuestionnaireComplete()) {
+      if (isQuestionnaireComplete() && hasCompletedRanking()) {
         compatibilityLink.href = `compatibility.html?pet=${profileParams.get("pet") || "milo"}${profileSource ? `&from=${profileSource}` : ""}`;
         compatibilityLink.hidden = false;
-        matchBadge.textContent = `${getCompatibility(profileParams.get("pet")).percent}% Match`;
-        matchBadge.hidden = false;
       } else {
         compatibilityLink.remove();
-        matchBadge.remove();
       }
       document.querySelector("#pet-name").textContent = profile.name;
       document.querySelector("#pet-image").src = profile.image;

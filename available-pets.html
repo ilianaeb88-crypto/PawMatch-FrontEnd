@@ -35,21 +35,25 @@
           <article class="available-pet-card" data-profile="luna" data-path="Adoption" data-name="Kylar" data-animal="Cat" data-breed="British Shorthair" data-gender="Male" data-liked="false">
             <button class="pet-like" type="button" aria-label="Like Kylar" aria-pressed="false">♡</button>
             <img src="src/assets/image copy 3.png" alt="Kylar, a British Shorthair cat" />
+            <span class="match-score" data-compatibility hidden></span>
             <div class="available-pet-meta"><strong>Kylar</strong><span>Male</span><span>Young</span><span>British Shorthair</span></div>
           </article>
           <article class="available-pet-card" data-profile="sayana" data-path="Adoption" data-name="Sayana" data-animal="Dog" data-breed="Pug" data-gender="Female" data-liked="false">
             <button class="pet-like" type="button" aria-label="Like Sayana" aria-pressed="false">♡</button>
             <img src="src/assets/image copy 5.png" alt="Sayana, a pug" />
+            <span class="match-score" data-compatibility hidden></span>
             <div class="available-pet-meta"><strong>Sayana</strong><span>Female</span><span>Young</span><span>Pug</span></div>
           </article>
           <article class="available-pet-card" data-profile="bear" data-path="Foster" data-name="Jarl" data-animal="Dog" data-breed="Labrador Retriever" data-gender="Male" data-liked="false">
             <button class="pet-like" type="button" aria-label="Like Jarl" aria-pressed="false">♡</button>
             <img src="src/assets/image copy 4.png" alt="Jarl, a Labrador Retriever" />
+            <span class="match-score" data-compatibility hidden></span>
             <div class="available-pet-meta"><strong>Jarl</strong><span>Male</span><span>Young</span><span>Labrador Retriever</span></div>
           </article>
           <article class="available-pet-card" data-profile="genesis" data-path="Adoption" data-name="Genesis" data-animal="Dog" data-breed="Labrador Retriever" data-gender="Female" data-liked="false">
             <button class="pet-like" type="button" aria-label="Like Genesis" aria-pressed="false">♡</button>
             <img src="src/assets/image copy 22.png" style="object-position: 50% 15%" alt="Genesis, a husky" />
+            <span class="match-score" data-compatibility hidden></span>
             <div class="available-pet-meta"><strong>Genesis</strong><span>Female</span><span>Adult</span><span>Labrador Retriever Mix</span></div>
           </article>
         </section>
@@ -57,8 +61,18 @@
       </main>
     </div>
 
-    <script>
+    <script type="module">
+      import { getCompatibility } from "./src/compatibility.js";
+      import { hasCompletedRanking, isQuestionnaireComplete } from "./src/questionnaire-state.js";
+
       const cards = [...document.querySelectorAll(".available-pet-card")];
+      if (isQuestionnaireComplete() && hasCompletedRanking()) {
+        cards.forEach((card) => {
+          const badge = card.querySelector("[data-compatibility]");
+          badge.textContent = `${getCompatibility(card.dataset.profile).percent}% Match`;
+          badge.hidden = false;
+        });
+      }
       const savedLikedPets = JSON.parse(localStorage.getItem("pawmatchLikedPets") || "[]");
       const search = document.querySelector("#pet-search");
       const likedFilter = document.querySelector("#liked-filter");
