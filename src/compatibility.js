@@ -118,6 +118,8 @@ export function compatibilityProfileFromPet(pet) {
     Disability: boolTrait(pet.disabled, "Disabled", "Not Disabled"),
     Sociability: pet.personality ? pet.personality.charAt(0).toUpperCase() + pet.personality.slice(1) : undefined,
     Path: pet.path || undefined,
+    Cats: boolTrait(pet.friendlyWithCats, "Good with cats", "Not good with cats"),
+    Dogs: boolTrait(pet.friendlyWithDogs, "Good with dogs", "Not good with dogs"),
     ...(species === "Dog" ? {
       "Dog Group": group,
       Protectivity: boolTrait(pet.protective, "Protective", "Not Protective"),

@@ -193,6 +193,8 @@
             status.textContent = "No pets are available right now. Please check back soon.";
             return;
           }
+          pets = [...pets].sort((first, second) =>
+            first.name.trim().localeCompare(second.name.trim(), undefined, { sensitivity: "base" }));
           fillOptions(document.querySelector('[data-filter="breed"]'), pets.map((pet) => pet.breed));
           fillOptions(document.querySelector('[data-filter="center"]'), pets.map((pet) => pet.shelter?.name));
           grid.innerHTML = pets.map(cardHtml).join("");
