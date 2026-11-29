@@ -1,5 +1,10 @@
 # PawMatch-FrontEnd
 
+Five labeled demo pets are included in the frontend and appear alongside pets
+loaded from the backend. Demo pets are examples, not available for adoption.
+If the backend is unavailable, the demo profiles remain browsable and the site
+displays a warning.
+
 ## Google sign-in
 
 The welcome page uses Google Identity Services and sends the returned ID-token credential to `POST /api/auth/google`. Configure these Vite variables in local development and Netlify:

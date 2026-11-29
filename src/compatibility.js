@@ -1,3 +1,5 @@
+import { getDemoPet } from "./demo-pets.js";
+
 export const compatibilityProfiles = {
   milo: { name: "Milo", traits: { Breed: "Border Collie Mix", Age: "3 Years Old", Gender: "Male", Weight: "45 Pounds", Activity: "Very Active", Trained: "Yes", Disability: "Not Disabled", Sociability: "Social", Path: "Adoption", Children: "Good with children", Cats: "Good with cats", Dogs: "Good with dogs", Exercise: "high" } },
   luna: { name: "Luna", traits: { Breed: "Domestic Shorthair", Age: "2 Years Old", Gender: "Female", Weight: "8 Pounds", Activity: "Moderately Active", Trained: "Yes", Disability: "Not Disabled", Sociability: "Reserved", Path: "Adoption", Children: "Good with children", Cats: "Good with cats", Dogs: "Good with dogs", Exercise: "low" } },
@@ -131,11 +133,13 @@ export function compatibilityProfileFromPet(pet) {
 export function getCompatibility(petOrId) {
   const isPetObject = petOrId && typeof petOrId === "object";
   const requestedId = isPetObject ? petOrId.id : petOrId;
+  const demoProfileId = getDemoPet(requestedId)?.demoProfileId || requestedId;
   // The demo pets keep their richer hand-written profiles (children, cats, dogs...).
-  const useDemo = Boolean(compatibilityProfiles[requestedId]) || !isPetObject;
-  const petId = useDemo ? (compatibilityProfiles[requestedId] ? requestedId : "milo") : requestedId;
-  const baseProfile = useDemo ? compatibilityProfiles[petId] : compatibilityProfileFromPet(petOrId);
-  const petPrefix = baseProfile.species || (CAT_DEMO_IDS.includes(petId) ? "Cat" : "Dog");
+  const useDemo = Boolean(compatibilityProfiles[demoProfileId]) || !isPetObject;
+  const profileId = useDemo ? (compatibilityProfiles[demoProfileId] ? demoProfileId : "milo") : requestedId;
+  const petId = getDemoPet(requestedId) ? requestedId : profileId;
+  const baseProfile = useDemo ? compatibilityProfiles[profileId] : compatibilityProfileFromPet(petOrId);
+  const petPrefix = baseProfile.species || (CAT_DEMO_IDS.includes(profileId) ? "Cat" : "Dog");
   const dogGroup = petPrefix === "Dog" ? baseProfile.traits["Dog Group"] || getDogGroup(baseProfile.traits.Breed) : undefined;
   const profile = { ...baseProfile, traits: { ...baseProfile.traits, ...(dogGroup ? { "Dog Group": dogGroup } : {}) } };
   const savedRanks = JSON.parse(localStorage.getItem("answerRanks") || "{}");

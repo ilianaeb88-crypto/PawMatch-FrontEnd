@@ -1693,6 +1693,17 @@ body {
   color: #4a1d0f;
 }
 
+.demo-pet-label {
+  margin: 0.4rem;
+  color: #693517;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.demo-pet-label[hidden] {
+  display: none;
+}
+
 .profile-details h2 {
   margin: 0;
   font-size: 1.45rem;

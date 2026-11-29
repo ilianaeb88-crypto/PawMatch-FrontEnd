@@ -1,3 +1,5 @@
+import { demoPets, getDemoPet } from "./demo-pets.js";
+
 // Talks to the PawMatch backend. The address comes from VITE_API_BASE_URL
 // (set in Netlify, or in .env.local for local testing), e.g.
 // https://pawmatch-backend-win6.onrender.com/api
@@ -10,9 +12,16 @@ async function request(path) {
 }
  
 export async function getPets() {
-  return (await request("/pets")).pets;
+  const pets = (await request("/pets")).pets;
+  const demoIds = new Set(demoPets.map((pet) => pet.id));
+  if (pets.some((pet) => demoIds.has(pet.id))) {
+    throw new Error("A backend pet ID conflicts with a demo pet ID");
+  }
+  return [...demoPets, ...pets];
 }
  
 export async function getPet(id) {
+  const demoPet = getDemoPet(id);
+  if (demoPet) return demoPet;
   return (await request(`/pets/${encodeURIComponent(id)}`)).pet;
 }

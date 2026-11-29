@@ -32,6 +32,7 @@
       <main class="compatibility-layout" id="compatibility-profile">
         <section class="compatibility-facts">
           <h2 id="compatibility-name"></h2>
+          <p class="demo-pet-label" id="demo-pet-notice" hidden>Demo profile - not available for adoption</p>
           <p class="compatibility-total" id="compatibility-total"></p>
           <p class="compatibility-percent" id="compatibility-percent"></p>
           <div class="comparison-header"><span>Your Answer</span><span>Rating</span><span>Pet Characteristic</span></div>
@@ -44,10 +45,12 @@
     <script type="module">
       import { getPet } from "./src/api.js";
       import { compatibilityProfiles, getCompatibility } from "./src/compatibility.js";
+      import { getDemoPet } from "./src/demo-pets.js";
 
       const params = new URLSearchParams(window.location.search);
       const from = params.get("from");
       const requestedId = params.get("pet") || "milo";
+      if (getDemoPet(requestedId)) document.querySelector("#demo-pet-notice").hidden = false;
 
       // Demo pets are scored from hand-written data; any other pet is loaded from the API.
       async function loadPet() {

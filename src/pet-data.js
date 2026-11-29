@@ -13,7 +13,8 @@ export const fallbackImage = (pet) => `${import.meta.env.BASE_URL}${pet.animal =
 
 // Form pets can have several photos (pet.images); older pets only have pet.image.
 export function imagesFor(pet) {
-  if (demoImages[pet.id]) return [demoImages[pet.id]];
+  const image = demoImages[pet.demoProfileId || pet.id];
+  if (image) return [image];
   const images = (Array.isArray(pet.images) ? pet.images : []).filter(Boolean);
   if (images.length) return images;
   return [pet.image || fallbackImage(pet)];

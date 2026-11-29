@@ -30,6 +30,7 @@
     </div>
     <script type="module">
       import { getPets } from "./src/api.js";
+      import { demoPets } from "./src/demo-pets.js";
       import { esc, ageText, fallbackImage, imagesFor, readLikedPets, useFallbackImages, withSlowNotice } from "./src/pet-data.js";
 
       const grid = document.querySelector("#liked-pet-grid");
@@ -42,6 +43,7 @@
             <div class="profile-image-wrap"><img src="${esc(imagesFor(pet)[0])}" alt="${esc(pet.name)}, ${esc(pet.breed)}" class="profile-image" data-fallback="${esc(fallbackImage(pet))}" loading="lazy" referrerpolicy="no-referrer" /></div>
             <div class="profile-details">
               <h2>${esc(pet.name)}</h2>
+              ${pet.demoProfileId ? '<p class="demo-pet-label">Demo profile - not available for adoption</p>' : ""}
               <p class="profile-type">${esc(pet.breed)}</p>
               <dl class="profile-facts"><div><dt>Gender</dt><dd>${esc(pet.gender)}</dd></div><div><dt>Age</dt><dd>${esc(ageText(pet.age))}</dd></div></dl>
             </div>
@@ -53,12 +55,22 @@
         if (!likedIds.length) return showMessage("You have not liked any pets yet.");
         showMessage("Loading your liked pets…");
         try {
-          const pets = await withSlowNotice(grid.querySelector("p"), getPets());
+          let pets;
+          let backendUnavailable = false;
+          try {
+            pets = await withSlowNotice(grid.querySelector("p"), getPets());
+          } catch (error) {
+            console.error("Could not load available pets:", error);
+            pets = demoPets;
+            backendUnavailable = true;
+          }
           // Keep the order the pets were liked in; skip pets that are no longer listed.
           const byId = new Map(pets.map((pet) => [pet.id, pet]));
           const liked = likedIds.map((id) => byId.get(id)).filter(Boolean);
-          if (!liked.length) return showMessage("The pets you liked are no longer listed.");
-          grid.innerHTML = liked.map(cardHtml).join("");
+          if (!liked.length) return showMessage(backendUnavailable
+            ? "We couldn't load your liked pets. Please try again later."
+            : "The pets you liked are no longer listed.");
+          grid.innerHTML = `${backendUnavailable ? '<p class="ranking-empty" role="status">We couldn\'t load available pets. Only liked demo profiles are shown; please try again later.</p>' : ""}${liked.map(cardHtml).join("")}`;
         } catch (error) {
           console.error(error);
           showMessage("We couldn't load your liked pets. Please refresh the page to try again.");

@@ -40,12 +40,13 @@
 
         <section class="pet-profile-facts">
           <h1 id="pet-name"></h1>
+          <p class="demo-pet-label" id="demo-pet-notice" hidden>Demo profile - not available for adoption</p>
           <div class="pet-fact"><strong>Breed</strong><span id="pet-breed"></span></div>
           <div class="pet-fact"><strong>Age</strong><span id="pet-age"></span></div>
           <div class="pet-fact"><strong>Gender</strong><span id="pet-gender"></span></div>
           <div class="pet-fact"><strong>Size</strong><span id="pet-size"></span></div>
           <div class="pet-fact"><strong>Spayed/Neutered</strong><span id="pet-fixed"></span></div>
-          <div class="pet-fact" id="pet-vaccinated-row" hidden><strong>Vaccinated</strong><span id="pet-vaccinated"></span></div>
+          <div class="pet-fact" id="pet-vaccinated-row"><strong>Vaccinated</strong><span id="pet-vaccinated">Unknown</span></div>
           <div class="pet-fact"><strong>House Trained</strong><span id="pet-trained"></span></div>
           <div class="pet-fact"><strong>Available For</strong><span id="pet-path"></span></div>
         </section>
@@ -53,13 +54,10 @@
     </div>
 
     <script type="module">
-<<<<<<< HEAD
       import { hasCompletedRanking, isQuestionnaireComplete } from "./src/questionnaire-state.js";
-=======
       import { getPet } from "./src/api.js";
-      import { compatibilityProfiles, getCompatibility } from "./src/compatibility.js";
-      import { isQuestionnaireComplete } from "./src/questionnaire-state.js";
->>>>>>> f0f00320f8c4105349233998ecef693f21d2930b
+      import { getDemoPet } from "./src/demo-pets.js";
+      import { compatibilityProfiles } from "./src/compatibility.js";
       import imageCopy2 from "./src/assets/image copy 2.png";
       import imageCopy3 from "./src/assets/image copy 3.png";
       import imageCopy4 from "./src/assets/image copy 4.png";
@@ -70,22 +68,22 @@
       // Any other pet id (for example one added through the Google Form) is loaded from the API.
       const profiles = {
         milo: {
-          name: "Milo", image: imageCopy4, path: "Adoption", breed: "Border Collie Mix", age: "Adult - 3 Years Old", gender: "Male", size: "Medium (30-70lb)", fixed: "Yes", trained: "Yes", description: "Milo is an energetic, loyal companion who loves an active home.", shelter: "Paws & Paths Rescue", phone: "903-565-8899", email: "hello@pawsandpaths.org", location: "9854 County Road", hours: "10AM - 5PM"
+          name: "Milo", image: imageCopy4, path: "Adoption", breed: "Border Collie Mix", age: "Adult - 3 Years Old", gender: "Male", size: "Medium (30-70lb)", fixed: "Yes", trained: "Yes", description: "Milo is an energetic, loyal companion who loves an active home."
         },
         luna: {
-          name: "Luna", image: imageCopy3, path: "Adoption", breed: "Domestic Shorthair", age: "Young - 2 Years Old", gender: "Female", size: "Small - 8lb", fixed: "Yes", trained: "Yes", description: "Luna is a gentle, curious cat who enjoys sunny windows and quiet company.", shelter: "SPCA", phone: "903-565-8899", email: "spca@shelter.org", location: "9854 County Road", hours: "10AM - 5PM"
+          name: "Luna", image: imageCopy3, path: "Adoption", breed: "Domestic Shorthair", age: "Young - 2 Years Old", gender: "Female", size: "Small - 8lb", fixed: "Yes", trained: "Yes", description: "Luna is a gentle, curious cat who enjoys sunny windows and quiet company."
         },
         bear: {
-          name: "Bear", image: imageCopy5, path: "Foster", breed: "Corgi Mix", age: "Adult - 5 Years Old", gender: "Male", size: "Medium (30-70lb)", fixed: "Yes", trained: "Yes", description: "Bear is a friendly, steady dog ready to be part of a loving family.", shelter: "Second Chance Animal Care", phone: "903-565-8899", email: "adopt@secondchance.org", location: "9854 County Road", hours: "10AM - 5PM"
+          name: "Bear", image: imageCopy5, path: "Foster", breed: "Corgi Mix", age: "Adult - 5 Years Old", gender: "Male", size: "Medium (30-70lb)", fixed: "Yes", trained: "Yes", description: "Bear is a friendly, steady dog ready to be part of a loving family."
         },
         cleo: {
-          name: "Cleo", image: imageCopy2, path: "Adoption", breed: "Calico", age: "Adult - 4 Years Old", gender: "Female", size: "Small - 9lb", fixed: "Yes", trained: "Yes", description: "Cleo is a calm, affectionate cat who would thrive in a patient home.", shelter: "Whiskers Welcome", phone: "903-565-8899", email: "hello@whiskerswelcome.org", location: "9854 County Road", hours: "10AM - 5PM"
+          name: "Cleo", image: imageCopy2, path: "Adoption", breed: "Calico", age: "Adult - 4 Years Old", gender: "Female", size: "Small - 9lb", fixed: "Yes", trained: "Yes", description: "Cleo is a calm, affectionate cat who would thrive in a patient home."
         },
         sayana: {
-          name: "Sayana", image: imageCopy5, path: "Adoption", breed: "Pug", age: "Young - 2 Years Old", gender: "Female", size: "Small (10-30lb)", fixed: "Yes", trained: "Yes", description: "Sayana is a playful, affectionate pug who loves attention and cozy naps.", shelter: "Paws & Paths Rescue", phone: "903-565-8899", email: "hello@pawsandpaths.org", location: "9854 County Road", hours: "10AM - 5PM"
+          name: "Sayana", image: imageCopy5, path: "Adoption", breed: "Pug", age: "Young - 2 Years Old", gender: "Female", size: "Small (10-30lb)", fixed: "Yes", trained: "Yes", description: "Sayana is a playful, affectionate pug who loves attention and cozy naps."
         },
         genesis: {
-          name: "Genesis", image: imageCopy22, path: "Adoption", breed: "Labrador Retriever Mix", age: "Adult (3-7)", gender: "Female", size: "Medium (30-70lb)", fixed: "Yes", vaccinated: "Yes", imagePosition: "50% 40%", trained: "No", description: "Genesis is a friendly adult Labrador Retriever looking for a loving home.", shelter: "SPCA", phone: "903-565-8899", email: "spca@shelter.org", location: "9854 County Road", hours: "10AM - 5PM"
+          name: "Genesis", image: imageCopy22, path: "Adoption", breed: "Labrador Retriever Mix", age: "Adult (3-7)", gender: "Female", size: "Medium (30-70lb)", fixed: "Yes", vaccinated: "Yes", imagePosition: "50% 40%", trained: "No", description: "Genesis is a friendly adult Labrador Retriever looking for a loving home."
         }
       };
 
@@ -98,23 +96,16 @@
         return {
           name: pet.name, image: pet.image || fallback, fallbackImage: fallback, path: pet.path, breed: pet.breed,
           age: Number(pet.age) > 0 ? `${pet.age} Year${Number(pet.age) === 1 ? "" : "s"} Old` : "Unknown",
-          gender: pet.gender, size: orNA(pet.size === "Unknown" ? "" : pet.size), fixed: yesNo(pet.fixed), trained: yesNo(pet.trained),
-          description: pet.description || "", shelter: orNA(pet.shelter?.name), phone: orNA(pet.shelter?.phone),
-          email: orNA(pet.shelter?.email), location: orNA(pet.shelter?.location), hours: orNA(pet.shelter?.hours),
+          gender: pet.gender, size: orNA(pet.size === "Unknown" ? "" : pet.size), fixed: yesNo(pet.fixed), vaccinated: yesNo(pet.vaccinated), trained: yesNo(pet.trained),
+          description: pet.description || "",
           apiPet: pet
         };
       }
-<<<<<<< HEAD
-      const compatibilityLink = document.querySelector("#compatibility-link");
-      if (isQuestionnaireComplete() && hasCompletedRanking()) {
-        compatibilityLink.href = `compatibility.html?pet=${profileParams.get("pet") || "milo"}${profileSource ? `&from=${profileSource}` : ""}`;
-        compatibilityLink.hidden = false;
-      } else {
-        compatibilityLink.remove();
-=======
 
       async function loadProfile(petId) {
         if (!petId) return profiles.milo; // same as before when no pet is given
+        const demoPet = getDemoPet(petId);
+        if (demoPet) return profiles[demoPet.demoProfileId];
         if (profiles[petId]) return profiles[petId];
         try {
           return profileFromApi(await getPet(petId));
@@ -122,7 +113,6 @@
           console.error(error);
           return null;
         }
->>>>>>> f0f00320f8c4105349233998ecef693f21d2930b
       }
 
       async function main() {
@@ -136,7 +126,6 @@
           document.querySelector("#profile-return").href = returnPages[profileSource];
         }
         const compatibilityLink = document.querySelector("#compatibility-link");
-        const matchBadge = document.querySelector("#pet-match");
 
         if (!profile) {
           document.title = "Pawmatch - Pet not found";
@@ -144,23 +133,20 @@
           document.querySelector("#pet-description").textContent = "We couldn't find or load this pet. It may have been adopted, or the connection failed. Please go back and try again.";
           document.querySelector("#pet-image").remove();
           compatibilityLink.remove();
-          matchBadge.remove();
           return;
         }
 
         document.title = `Pawmatch - ${profile.name}`;
+        if (getDemoPet(petId)) document.querySelector("#demo-pet-notice").hidden = false;
 
         // Demo pets use their hand-written trait data; API pets are scored from their own details.
         const compareId = petId || "milo";
-        const compareWith = compatibilityProfiles[compareId] ? compareId : profile.apiPet;
-        if (isQuestionnaireComplete() && compareWith) {
+        const compareWith = getDemoPet(compareId) || (compatibilityProfiles[compareId] ? compareId : profile.apiPet);
+        if (isQuestionnaireComplete() && hasCompletedRanking() && compareWith) {
           compatibilityLink.href = `compatibility.html?pet=${encodeURIComponent(compareId)}${profileSource ? `&from=${profileSource}` : ""}`;
           compatibilityLink.hidden = false;
-          matchBadge.textContent = `${getCompatibility(compareWith).percent}% Match`;
-          matchBadge.hidden = false;
         } else {
           compatibilityLink.remove();
-          matchBadge.remove();
         }
 
         const image = document.querySelector("#pet-image");
@@ -176,11 +162,13 @@
 
         document.querySelector("#pet-name").textContent = profile.name;
         document.querySelector("#pet-path").textContent = profile.path;
-        if (profile.vaccinated) {
-          document.querySelector("#pet-vaccinated").textContent = profile.vaccinated;
-          document.querySelector("#pet-vaccinated-row").hidden = false;
-        }
-        ["breed", "age", "gender", "size", "fixed", "trained", "description", "shelter", "phone", "email", "location", "hours"].forEach((key) => {
+        document.querySelector("#pet-vaccinated").textContent = profile.vaccinated || "Unknown";
+        document.querySelector("#pet-shelter").textContent = "SPCA";
+        document.querySelector("#pet-location").textContent = "3245 W. Grande Blvd., Tyler, TX 75703";
+        document.querySelector("#pet-phone").textContent = "903-596-7722";
+        document.querySelector("#pet-email").textContent = "spca@spcaeasttx.com";
+        document.querySelector("#pet-hours").textContent = "10:00 A.M. - 5:00 P.M  Tuesday - Saturday";
+        ["breed", "age", "gender", "size", "fixed", "trained", "description"].forEach((key) => {
           document.querySelector(`#pet-${key}`).textContent = profile[key];
         });
       }
