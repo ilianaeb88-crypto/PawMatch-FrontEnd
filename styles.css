@@ -3382,3 +3382,29 @@ body {
   font-size: 0.7em;
   font-weight: normal;
 }
+
+/* Homepage colour scheme: soft cream-to-peach background with a warm glow behind the pets. */
+.home-page,
+.home-page .page {
+  background:
+    radial-gradient(circle at 85% 80%, rgba(255, 196, 150, 0.55) 0%, rgba(255, 196, 150, 0) 50%),
+    radial-gradient(circle at 10% 10%, rgba(255, 255, 255, 0.7) 0%, rgba(255, 255, 255, 0) 40%),
+    linear-gradient(160deg, #fdf3e7 0%, #f9e0c9 55%, #f3c9a8 100%);
+  background-attachment: fixed;
+}
+
+.home-page .hero-actions .nav-pill:first-child {
+  background: #fff;
+  color: #3b1809;
+  box-shadow: 0 4px 12px rgba(177, 91, 28, 0.18);
+}
+
+.home-page .hero-actions .nav-pill-outline {
+  background: #f6c7d3;
+  color: #3b1809;
+  box-shadow: 0 4px 12px rgba(177, 91, 28, 0.18);
+}
+
+.home-page .hero-actions .nav-pill:hover {
+  box-shadow: 0 8px 18px rgba(59, 24, 9, 0.25);
+}
