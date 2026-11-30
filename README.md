@@ -1,9 +1,7 @@
 # PawMatch-FrontEnd
 
-Five labeled demo pets are included in the frontend and appear alongside pets
-loaded from the backend. Demo pets are examples, not available for adoption.
-If the backend is unavailable, the demo profiles remain browsable and the site
-displays a warning.
+All pets are loaded from the backend. If the backend is unavailable, the pet
+pages show an error message instead.
 
 ## Google sign-in
 
