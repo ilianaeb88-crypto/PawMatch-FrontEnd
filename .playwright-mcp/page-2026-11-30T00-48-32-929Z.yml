@@ -1,0 +1,61 @@
+- generic [ref=e2]:
+  - banner [ref=e3]:
+    - link "Pawmatch" [ref=e4] [cursor=pointer]:
+      - /url: home.html
+    - navigation "Primary navigation" [ref=e7]:
+      - link "Questionnaire" [ref=e8] [cursor=pointer]:
+        - /url: adoption-choice.html
+      - link "Best Matches" [ref=e10] [cursor=pointer]:
+        - /url: match-results.html
+      - link "Available Pets" [ref=e11] [cursor=pointer]:
+        - /url: available-pets.html
+      - link "Profile" [ref=e13] [cursor=pointer]:
+        - /url: profile.html
+  - main [ref=e17]:
+    - complementary [ref=e18]:
+      - img "Milo, Border Collie Mix" [ref=e20]
+      - generic [ref=e21]:
+        - paragraph [ref=e22]: Milo is an energetic, loyal companion who loves an active home.
+        - paragraph [ref=e23]:
+          - strong [ref=e24]: "Shelter:"
+          - text: SPCA
+        - paragraph [ref=e25]:
+          - strong [ref=e26]: "Phone Number:"
+          - text: 903-596-7722
+        - paragraph [ref=e27]:
+          - strong [ref=e28]: "Email:"
+          - text: spca@spcaeasttx.com
+        - paragraph [ref=e29]:
+          - strong [ref=e30]: "Location:"
+          - text: 3245 W. Grande Blvd., Tyler, TX 75703
+        - paragraph [ref=e31]:
+          - strong [ref=e32]: "Hours:"
+          - text: 10:00 A.M. - 5:00 P.M Tuesday - Saturday
+      - link "Return" [ref=e33] [cursor=pointer]:
+        - /url: match-results.html
+    - generic [ref=e34]:
+      - heading "Milo" [level=1] [ref=e35]
+      - generic [ref=e36]:
+        - strong [ref=e37]: Breed
+        - generic [ref=e38]: Border Collie Mix
+      - generic [ref=e39]:
+        - strong [ref=e40]: Age
+        - generic [ref=e41]: Adult - 3 Years Old
+      - generic [ref=e42]:
+        - strong [ref=e43]: Gender
+        - generic [ref=e44]: Male
+      - generic [ref=e45]:
+        - strong [ref=e46]: Size
+        - generic [ref=e47]: Medium (30-70lb)
+      - generic [ref=e48]:
+        - strong [ref=e49]: Spayed/Neutered
+        - generic [ref=e50]: "Yes"
+      - generic [ref=e51]:
+        - strong [ref=e52]: Vaccinated
+        - generic [ref=e53]: Unknown
+      - generic [ref=e54]:
+        - strong [ref=e55]: House Trained
+        - generic [ref=e56]: "Yes"
+      - generic [ref=e57]:
+        - strong [ref=e58]: Available For
+        - generic [ref=e59]: Adoption
