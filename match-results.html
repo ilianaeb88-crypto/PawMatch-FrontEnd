@@ -42,7 +42,6 @@
     </div>
     <script type="module">
       import { getPets } from "./src/api.js";
-      import { demoPets } from "./src/demo-pets.js";
       import { getCompatibility } from "./src/compatibility.js";
       import { esc, fallbackImage, imagesFor, useFallbackImages, withSlowNotice } from "./src/pet-data.js";
 
@@ -71,7 +70,6 @@
             </div>
             <div class="profile-details">
               <h2>${esc(pet.name)}</h2>
-              ${pet.demoProfileId ? '<p class="demo-pet-label">Demo profile - not available for adoption</p>' : ""}
               <p class="profile-type">${esc(pet.breed)}</p>
               <dl class="profile-facts">
                 <div><dt>Gender</dt><dd>${esc(pet.gender)}</dd></div>
@@ -99,27 +97,23 @@
       async function init() {
         try {
           let pets;
-          let backendUnavailable = false;
           try {
             pets = await withSlowNotice(status, getPets());
           } catch (error) {
             console.error("Could not load available pets:", error);
-            pets = demoPets;
-            backendUnavailable = true;
+            status.textContent = "We couldn't load available pets. Please try again later.";
+            return;
           }
           const matches = pets
             .map((pet) => ({ pet, compatibility: getCompatibility(pet) }))
             .filter(({ pet, compatibility }) => isMatch(pet, compatibility))
             .sort((first, second) => second.compatibility.percent - first.compatibility.percent);
           if (!matches.length) {
-            status.textContent = backendUnavailable
-              ? "We couldn't load available pets, and no demo profiles matched your preferences."
-              : "No Pets Matched Your Top-Ranked Preferences";
+            status.textContent = "No Pets Matched Your Top-Ranked Preferences";
             return;
           }
           grid.innerHTML = matches.map(cardHtml).join("");
-          status.hidden = !backendUnavailable;
-          if (backendUnavailable) status.textContent = "We couldn't load available pets. Only demo profiles are shown; please try again later.";
+          status.hidden = true;
         } catch (error) {
           console.error(error);
           status.textContent = "We couldn't load your matches. Please refresh the page to try again.";

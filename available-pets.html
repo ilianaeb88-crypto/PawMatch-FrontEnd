@@ -42,7 +42,6 @@
       import { getCompatibility } from "./src/compatibility.js";
       import { hasCompletedRanking, isQuestionnaireComplete } from "./src/questionnaire-state.js";
       import { getPets } from "./src/api.js";
-      import { demoPets } from "./src/demo-pets.js";
       import { esc, ageText, fallbackImage, imagesFor, readLikedPets, useFallbackImages, withSlowNotice } from "./src/pet-data.js";
 
       const grid = document.querySelector("#available-pet-grid");
@@ -83,7 +82,6 @@
           <article class="available-pet-card" data-profile="${esc(pet.id)}" data-path="${esc(pet.path)}" data-name="${esc(pet.name)}" data-animal="${esc(pet.animal)}" data-breed="${esc(pet.breed)}" data-gender="${esc(pet.gender)}" data-center="${esc(pet.shelter?.name)}" data-liked="false">
             <button class="pet-like" type="button" aria-label="Like ${esc(pet.name)}" aria-pressed="false">♡</button>
             ${carouselHtml(pet)}
-            ${pet.demoProfileId ? '<p class="demo-pet-label">Demo profile - not available for adoption</p>' : ""}
             <div class="available-pet-meta"><strong>${esc(pet.name)}</strong><span>${esc(pet.gender)}</span><span>${esc(ageText(pet.age))}</span><span>${esc(pet.breed)}</span></div>
           </article>`;
       }
@@ -181,13 +179,12 @@
       async function init() {
         try {
           let pets;
-          let backendUnavailable = false;
           try {
             pets = await withSlowNotice(status, getPets());
           } catch (error) {
             console.error("Could not load available pets:", error);
-            pets = demoPets;
-            backendUnavailable = true;
+            status.textContent = "We couldn't load available pets. Please try again later.";
+            return;
           }
           if (!pets.length) {
             status.textContent = "No pets are available right now. Please check back soon.";
@@ -209,8 +206,7 @@
           }
           const likedPets = readLikedPets();
           cards.forEach((card) => setLiked(card, likedPets.includes(card.dataset.profile)));
-          status.hidden = !backendUnavailable;
-          if (backendUnavailable) status.textContent = "We couldn't load available pets. Only demo profiles are shown; please try again later.";
+          status.hidden = true;
           applyFilters();
         } catch (error) {
           console.error(error);
