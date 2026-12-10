@@ -3408,3 +3408,9 @@ body {
 .home-page .hero-actions .nav-pill:hover {
   box-shadow: 0 8px 18px rgba(59, 24, 9, 0.25);
 }
+
+.welcome-google-slot {
+  display: flex;
+  justify-content: center;
+  min-height: 44px;
+}

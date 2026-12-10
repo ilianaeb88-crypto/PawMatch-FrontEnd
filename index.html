@@ -16,7 +16,10 @@
           <form class="welcome-signup-form" action="create-account.html">
             <button class="welcome-signup-button" id="welcome-login-button" type="button">Log in</button>
             <button class="welcome-signup-button" type="submit">Sign Up</button>
+            <div class="welcome-or-divider" aria-hidden="true"><span>OR</span></div>
+            <div class="welcome-google-slot" id="google-sign-in-button"></div>
           </form>
+          <p class="welcome-form-message" id="welcome-google-message" role="alert" aria-live="polite"></p>
         </div>
       </div>
       <aside class="account-choice-visual" aria-label="Pawmatch pet adoption">
@@ -31,7 +34,9 @@
       <button class="welcome-signup-button" id="dismiss-logout-notice" type="button">Continue</button>
     </dialog>
 
-    <script>
+    <script type="module">
+      import { restoreAnswersForAccount } from "./src/questionnaire-answers.js";
+
       const logoutSuccessDialog = document.querySelector("#logout-success-dialog");
       if (sessionStorage.getItem("pawmatchLogoutNotice") === "true") {
         sessionStorage.removeItem("pawmatchLogoutNotice");
@@ -42,6 +47,57 @@
       document.querySelector("#welcome-login-button").addEventListener("click", () => {
         window.location.href = "sign-in.html";
       });
+
+      // A Google OAuth client ID is public, so it can live in the page as a fallback.
+      const googleClientId = import.meta.env.VITE_GOOGLE_CLIENT_ID
+        || "368356719073-v6ebkoe3qtausgn65acq0mpb9n2e1r7d.apps.googleusercontent.com";
+      const apiBaseUrl = (import.meta.env.VITE_API_BASE_URL || "http://localhost:4000/api").replace(/\/+$/, "");
+      const googleSlot = document.querySelector("#google-sign-in-button");
+      const googleMessage = document.querySelector("#welcome-google-message");
+
+      async function finishGoogleSignIn(response) {
+        googleMessage.textContent = "Signing you in…";
+        try {
+          const apiResponse = await fetch(`${apiBaseUrl}/auth/google`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ credential: response.credential }),
+          });
+          const result = await apiResponse.json().catch(() => ({}));
+          if (!apiResponse.ok) throw new Error(result.error || "Google sign-in failed. Please try again.");
+          localStorage.setItem("pawmatchToken", result.token);
+          localStorage.setItem("pawmatchAccount", JSON.stringify(result.user));
+          restoreAnswersForAccount(result.user?.email);
+          sessionStorage.setItem("pawmatchJustLoggedIn", "true");
+          window.location.href = "home.html";
+        } catch (error) {
+          googleMessage.textContent = error.message;
+        }
+      }
+
+      function renderGoogleButton() {
+        window.google.accounts.id.initialize({
+          client_id: googleClientId,
+          callback: finishGoogleSignIn,
+          context: "signin",
+          auto_select: false,
+        });
+        window.google.accounts.id.renderButton(googleSlot, {
+          type: "standard",
+          theme: "outline",
+          size: "large",
+          shape: "pill",
+          text: "continue_with",
+          width: Math.min(googleSlot.clientWidth || 320, 400),
+        });
+      }
+
+      const googleScript = document.createElement("script");
+      googleScript.src = "https://accounts.google.com/gsi/client";
+      googleScript.async = true;
+      googleScript.onload = renderGoogleButton;
+      googleScript.onerror = () => { googleMessage.textContent = "Google sign-in could not be loaded."; };
+      document.head.appendChild(googleScript);
 
       localStorage.removeItem("selectedPath");
       localStorage.removeItem("selectedPet");
