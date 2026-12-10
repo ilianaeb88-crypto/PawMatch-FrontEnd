@@ -1,0 +1,60 @@
+/* Motion layer shared by every page (loaded through src/motion-ui.js).
+   Motion animates the --m-scale / --m-y variables. The standalone `scale` and
+   `translate` properties combine with any `transform` already in styles.css,
+   so existing hover lifts and rotations keep working. */
+
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.3s;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.m-fx {
+  scale: var(--m-scale, 1);
+  translate: 0 var(--m-y, 0px);
+}
+
+.m-ripple-host {
+  position: relative;
+}
+
+.m-ripple-layer {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.m-ripple {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  margin: -5px 0 0 -5px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.m-spark {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  border-radius: 50%;
+  background: var(--pm-primary);
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+}
