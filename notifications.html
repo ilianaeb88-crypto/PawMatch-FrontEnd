@@ -36,6 +36,50 @@
         </section>
       </main>
     </div>
+    <script type="module">
+      import { getPets } from "./src/api.js";
+      import { esc, ageText, fallbackImage, imagesFor, useFallbackImages, withSlowNotice } from "./src/pet-data.js";
+
+      const NEWEST_COUNT = 8;
+      const status = document.querySelector("#notifications-status");
+      const grid = document.querySelector("#notifications-grid");
+      useFallbackImages(grid);
+
+      function cardHtml(pet) {
+        return `
+          <a class="profile-card" href="pet-profile.html?pet=${encodeURIComponent(pet.id)}&amp;from=notifications">
+            <div class="profile-image-wrap"><img src="${esc(imagesFor(pet)[0])}" alt="${esc(pet.name)}, ${esc(pet.breed)}" class="profile-image" data-fallback="${esc(fallbackImage(pet))}" loading="lazy" referrerpolicy="no-referrer" /></div>
+            <div class="profile-details">
+              <h2>${esc(pet.name)}</h2>
+              <p class="profile-type">${esc(pet.breed)}</p>
+              <dl class="profile-facts"><div><dt>Gender</dt><dd>${esc(pet.gender)}</dd></div><div><dt>Age</dt><dd>${esc(ageText(pet.age))}</dd></div></dl>
+            </div>
+          </a>`;
+      }
+
+      async function init() {
+        let pets;
+        try {
+          pets = await withSlowNotice(status, getPets());
+        } catch (error) {
+          console.error("Could not load new pets:", error);
+          status.textContent = "We couldn't load new pets. Please try again later.";
+          return;
+        }
+        if (!pets.length) {
+          status.textContent = "No pets have been added yet. Please check back soon.";
+          return;
+        }
+        // Newest form submissions first; pets without a submission time go last.
+        const newest = [...pets]
+          .sort((first, second) => (Date.parse(second.addedAt) || 0) - (Date.parse(first.addedAt) || 0))
+          .slice(0, NEWEST_COUNT);
+        grid.innerHTML = newest.map(cardHtml).join("");
+        status.hidden = true;
+      }
+
+      init();
+    </script>
     <script type="module" src="./src/nav-feedback.js"></script>
     <script type="module" src="./src/motion-ui.js"></script>
   </body>
