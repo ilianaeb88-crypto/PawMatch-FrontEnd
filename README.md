@@ -3,6 +3,13 @@
 All pets are loaded from the backend. If the backend is unavailable, the pet
 pages show an error message instead.
 
+## New pet notifications
+
+The first successful pet-list load on a browser establishes the existing pets
+as a baseline. Pets added afterward appear in Notifications and are marked as
+seen when that page is opened; they will not appear on the next visit. This
+state is stored in the browser, so clearing site data resets the baseline.
+
 ## Google sign-in
 
 The welcome page uses Google Identity Services and sends the returned ID-token credential to `POST /api/auth/google`. Configure these Vite variables in local development and Netlify:

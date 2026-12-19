@@ -15,6 +15,7 @@
   --pm-peach-deep: #e8b896;
   --pm-rose: #f4c7cf;
   --pm-rose-light: #f8e4e4;
+  --pm-photo-background: #d7c3c5;
   --pm-font-display: "Fraunces", Georgia, serif;
   --pm-font-body: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
 
@@ -89,6 +90,10 @@ textarea {
 
 .best-matches-nav-item {
   position: relative;
+  display: inline-block;
+}
+
+.topbar .nav-links .nav-item {
   display: inline-block;
 }
 
@@ -1717,6 +1722,7 @@ textarea {
 .profile-image {
   width: 100%;
   height: 100%;
+  box-sizing: border-box;
   object-fit: contain;
   padding: 0.5rem;
 }
@@ -1817,13 +1823,13 @@ textarea {
   position: relative;
   height: 16rem;
   overflow: hidden;
-  background: var(--pm-sand-light);
+  background: var(--pm-photo-background);
 }
 
 .pet-profile-image {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
 }
 
 .profile-match-score {
@@ -1967,10 +1973,32 @@ textarea {
   color: #fff;
   font-weight: 600;
   cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease;
 }
 
+.pet-search-bar select:hover,
+.pet-search-bar select:focus,
+.pet-search-bar select.is-filter-active,
+.liked-filter:hover,
 .liked-filter[aria-pressed="true"] {
-  background: var(--pm-primary);
+  background: var(--pm-primary-dark);
+}
+
+.pet-search-bar select:hover,
+.liked-filter:hover {
+  transform: translateY(-3px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pet-search-bar select,
+  .liked-filter {
+    transition: background-color 0.2s ease;
+  }
+
+  .pet-search-bar select:hover,
+  .liked-filter:hover {
+    transform: none;
+  }
 }
 
 .available-pet-grid {
@@ -1998,7 +2026,8 @@ textarea {
   width: 100%;
   height: auto;
   aspect-ratio: 1.35;
-  object-fit: cover;
+  object-fit: contain;
+  background: var(--pm-photo-background);
 }
 
 .pet-carousel {
@@ -3353,6 +3382,14 @@ textarea {
 .profile-avatar-button:hover {
   background: var(--pm-sand);
   transform: translateY(-3px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page .topbar .nav-links .nav-item:hover,
+  .choice-topbar .nav-links .nav-item:hover,
+  .topbar .profile-avatar-button:hover {
+    transform: none;
+  }
 }
 
 .profile-avatar-button img {

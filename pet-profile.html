@@ -58,6 +58,7 @@
       import { getPet } from "./src/api.js";
       import { getDemoPet } from "./src/demo-pets.js";
       import { compatibilityProfiles } from "./src/compatibility.js";
+      import { profileSize } from "./src/profile-size.js";
       import imageCopy2 from "./src/assets/image copy 2.png";
       import imageCopy3 from "./src/assets/image copy 3.png";
       import imageCopy4 from "./src/assets/image copy 4.png";
@@ -83,7 +84,7 @@
           name: "Sayana", image: imageCopy5, path: "Adoption", breed: "Pug", age: "Young - 2 Years Old", gender: "Female", size: "Small (10-30lb)", fixed: "Yes", trained: "Yes", description: "Sayana is a playful, affectionate pug who loves attention and cozy naps."
         },
         genesis: {
-          name: "Genesis", image: imageCopy22, path: "Adoption", breed: "Labrador Retriever Mix", age: "Adult (3-7)", gender: "Female", size: "Medium (30-70lb)", fixed: "Yes", vaccinated: "Yes", imagePosition: "50% 40%", trained: "No", description: "Genesis is a friendly adult Labrador Retriever looking for a loving home."
+          name: "Genesis", image: imageCopy22, path: "Adoption", breed: "Labrador Retriever Mix", age: "Adult (3-7)", gender: "Female", size: "Medium (30-70lb)", fixed: "Yes", vaccinated: "Yes", trained: "No", description: "Genesis is a friendly adult Labrador Retriever looking for a loving home."
         }
       };
 
@@ -96,7 +97,7 @@
         return {
           name: pet.name, image: pet.image || fallback, fallbackImage: fallback, path: pet.path, breed: pet.breed,
           age: Number(pet.age) > 0 ? `${pet.age} Year${Number(pet.age) === 1 ? "" : "s"} Old` : "Unknown",
-          gender: pet.gender, size: orNA(pet.size === "Unknown" ? "" : pet.size), fixed: yesNo(pet.fixed), vaccinated: yesNo(pet.vaccinated), trained: yesNo(pet.trained),
+          gender: pet.gender, size: profileSize(pet), fixed: yesNo(pet.fixed), vaccinated: yesNo(pet.vaccinated), trained: yesNo(pet.trained),
           description: pet.description || "",
           apiPet: pet
         };
@@ -157,7 +158,6 @@
           });
         }
         image.src = profile.image;
-        if (profile.imagePosition) image.style.objectPosition = profile.imagePosition;
         image.alt = `${profile.name}, ${profile.breed}`;
 
         document.querySelector("#pet-name").textContent = profile.name;

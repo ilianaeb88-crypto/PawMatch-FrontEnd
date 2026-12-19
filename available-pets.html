@@ -25,7 +25,7 @@
           </label>
           <select data-filter="path" aria-label="Adoption or foster"><option value="">Adoption or Foster</option><option>Adoption</option><option>Foster</option></select>
           <select data-filter="animal" aria-label="Cat or dog"><option value="">Cat or Dog</option><option>Cat</option><option>Dog</option></select>
-          <!-- Breed and Adoption Center options are filled in from the pets that actually exist -->
+          <!-- Breed and Adoption Center options come from available pets, excluding generic mixed breeds -->
           <select data-filter="breed" aria-label="Breed"><option value="">Breed</option></select>
           <select data-filter="center" aria-label="Adoption center"><option value="">Adoption Center</option></select>
           <select data-filter="gender" aria-label="Gender"><option value="">Gender</option><option>Female</option><option>Male</option></select>
@@ -192,7 +192,8 @@
           }
           pets = [...pets].sort((first, second) =>
             first.name.trim().localeCompare(second.name.trim(), undefined, { sensitivity: "base" }));
-          fillOptions(document.querySelector('[data-filter="breed"]'), pets.map((pet) => pet.breed));
+          fillOptions(document.querySelector('[data-filter="breed"]'), pets.map((pet) => pet.breed)
+            .filter((breed) => !/^(mix|mixed)$/i.test(String(breed ?? "").trim())));
           fillOptions(document.querySelector('[data-filter="center"]'), pets.map((pet) => pet.shelter?.name));
           grid.innerHTML = pets.map(cardHtml).join("");
           cards = [...grid.querySelectorAll(".available-pet-card")];
